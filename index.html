@@ -123,6 +123,10 @@ html.zh .work h2,html.zh .dhead h2,html.zh .path h2{font-weight:500;letter-spaci
 .tile h3{font-size:21px;line-height:1.2;font-weight:700;letter-spacing:-.015em;max-width:11em}
 html.zh .tile h3{font-weight:500;letter-spacing:0}
 .tile .cnt{position:absolute;right:18px;top:12px;font-size:44px;font-weight:700;line-height:1;color:rgba(26,22,18,.1)}
+.tile .cnt{display:none}
+.tile .sub{font-size:13px;line-height:1.45;color:var(--ink2);max-width:26em}
+.tile{min-height:180px;height:auto}
+.dhead .sub{margin-top:10px;font-size:15px;line-height:1.5;color:var(--ink2);max-width:46em}
 .tile .ths{display:flex;margin-top:auto}
 .tile .ths img{width:56px;height:38px;object-fit:cover;border-radius:8px;border:2px solid var(--c);margin-right:-10px;transition:transform .5s var(--ease)}
 .tile:hover .ths img:nth-child(1){transform:translateY(-4px) rotate(-4deg)}
@@ -272,7 +276,7 @@ html.zh .lead{max-width:none}
 <section class="work" id="work" data-bg="#F3EEE6">
   <div class="wrap">
     <span class="mono lab" data-t="Selected work · 8 projects|精选作品 · 8 个项目"></span>
-    <h2><span class="mk"><i data-t="Eight projects, three kinds of work|八个项目，三类工作"></i></span></h2>
+    <h2><span class="mk"><i data-t="Eight projects, five directions|八个项目，五个方向"></i></span></h2>
     <div class="tiles" id="tiles"></div>
   </div>
 </section>
@@ -317,9 +321,11 @@ const gs = k => { try { return localStorage.getItem(k) } catch (e) { return null
 
 /* ---------- three kinds of work ---------- */
 const DOM = [
-  {id: "ux", tint: "#F7DFCD", no: "I", en: "UI/UX & AI products", zh: "UI/UX 与 AI 产品", ids: ["circleu", "transfer-coach", "foodsense"]},
-  {id: "hw", tint: "#DCE8D5", no: "II", en: "Interactive installations &\u00a0hardware", zh: "交互装置与硬件", ids: ["wildling", "musictag"]},
-  {id: "rd", tint: "#D8E3F0", no: "III", en: "Research & data", zh: "用户研究与数据", ids: ["hci-research", "who-said-what-when", "data-visualisation"]}
+  {id: "ux", tint: "#F7DFCD", no: "01", en: "AI voice interaction / conversational agent design", zh: "AI 语音交互 / 对话 Agent 设计", ids: ["circleu"]},
+  {id: "hw", tint: "#DCE8D5", no: "02", en: "Gesture interaction / AI kitten design & development", zh: "手势交互 / AI 小猫设计 & 开发", ids: ["wildling"]},
+  {id: "ui", tint: "#F3E6C9", no: "03", en: "Software UI/UX design", zh: "软件 UI/UX 设计", ids: ["transfer-coach", "foodsense"]},
+  {id: "hs", tint: "#DCDDF3", no: "04", en: "Hardware–software UI/UX design", zh: "软硬件协同 UI/UX 设计", ids: ["musictag"]},
+  {id: "rd", tint: "#D8E3F0", no: "05", en: "Research & data", zh: "用户研究与数据", ids: ["hci-research", "who-said-what-when", "data-visualisation"]}
 ];
 const NAME = {
   "circleu": ["CircleU", "On-device AI iOS app", "端侧 AI iOS 应用"],
@@ -356,16 +362,23 @@ function cardHTML(p) {
   const role = ROLE[p.id] ? ROLE[p.id][L === "en" ? 0 : 1] : (L === "en" ? p.roleS : (z.roleS || p.roleS));
   return `<a class="card rv" href="${p.live}" data-cursor="${T("View|查看")}">
     <span class="shot"><img src="${IMG}${p.img}" alt="${nm[0]}" loading="lazy">${p.feat ? `<span class="kp mono">${T("Key project|重点项目")}</span>` : ""}</span>
-    <span class="cap2"><span class="ctx mono">${ctx}</span>
+    <span class="cap2">
       <span class="ttl"><b>${nm[0]}</b><i>${kind}</i></span>
       <span class="role">${role}</span></span></a>`;
 }
+function subOf(d) {
+  return d.ids.map(id => {
+    const p = byId(id), z = zhOf(id), nm = NAME[id];
+    const role = ROLE[id] ? ROLE[id][L === "en" ? 0 : 1] : (L === "en" ? p.roleS : (z.roleS || p.roleS));
+    return (p.title === nm[0] ? nm[0] : `${p.title} · ${nm[0]}`) + ` · ${role}`;
+  }).join(L === "en" ? "; " : "；");
+}
 function build() {
   $("#tiles").innerHTML = DOM.map(d => `<a class="tile rv" href="#${d.id}" data-go="${d.id}" style="--c:${d.tint}">
-    <span class="no">${d.no}</span><span class="cnt">0${d.ids.length}</span><h3>${d[L]}</h3>
+    <span class="no">${d.no}</span><span class="cnt">0${d.ids.length}</span><h3>${d[L]}</h3><p class="sub">${subOf(d)}</p>
     <div class="ths">${d.ids.map(id => `<img src="${IMG}${byId(id).img}" alt="" loading="lazy">`).join("")}</div></a>`).join("");
   $("#domains").innerHTML = DOM.map(d => `<section class="domain" id="${d.id}" data-bg="${d.tint}"><div class="wrap">
-    <header class="dhead"><p class="mono rv"><b>${d.no}</b><span>0${d.ids.length} ${T("projects|个项目")}</span></p><h2><span class="mk"><i>${d[L]}</i></span></h2></header>
+    <header class="dhead"><p class="mono rv"><b>${d.no}</b><span>0${d.ids.length} ${T("projects|个项目")}</span></p><h2><span class="mk"><i>${d[L]}</i></span></h2><p class="sub rv">${subOf(d)}</p></header>
     <div class="cards">${d.ids.map(id => cardHTML(byId(id))).join("")}</div></div></section>`).join("");
   const col = (h, items) => `<div class="rv"><h4 class="mono">${h}</h4><ul>${items.map(x => `<li><span>${x[0]}</span><small>${x[1]}</small></li>`).join("")}</ul></div>`;
   $("#pgrid").innerHTML =
@@ -543,7 +556,7 @@ const kick = () => { if (M.want && !M.on) musicStart(); };
 document.addEventListener("visibilitychange", () => { if (!M.ctx) return; if (document.hidden) M.ctx.suspend(); else if (M.on) M.ctx.resume(); });
 
 
-const MUSIC_AT = {hero: "entrance", work: "board", ux: "ux", hw: "ai", rd: "research", path: "about", contact: "about"};
+const MUSIC_AT = {hero: "entrance", work: "board", ux: "ux", hw: "ai", ui: "ux", hs: "ai", rd: "research", path: "about", contact: "about"};
 
 /* ---------- the portrait's eyes: follow the pointer over the first screen, blink like a person ---------- */
 function initEyes() {
