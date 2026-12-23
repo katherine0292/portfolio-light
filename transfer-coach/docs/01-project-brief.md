@@ -1,14 +1,14 @@
 # 01 · Project brief
 
-**Client:** TripView
-**Commission:** UX research, interaction design and prototype evaluation for a transfer assistance feature on Sydney public transport
+**Company:** TripView (internship)
+**Scope:** UX research, interaction design and prototype evaluation for a transfer assistance feature on Sydney public transport
 **Scope of delivery:** clickable web demo, final high-fidelity screens, research and evaluation materials
 
 ## Background and goal
 
 TripView wanted to explore a transfer assistance feature called **Transfer Coach**. Before departure, riders can already see routes and timetables. During the few minutes of a transfer they are asking a different set of questions: Can I still make it? Which way do I go? If I cannot, what do I do now?
 
-The commission was to design a mobile experience that can be read quickly on the move. Riders should be able to judge the time left in a transfer, find the right exit and stop sign, and continue the journey after a delay, a missed service or a missed stop. The design also had to separate two questions that are easy to confuse: can I catch the next service, and will I arrive at my destination on time.
+The task was to design a mobile experience that can be read quickly on the move. Riders should be able to judge the time left in a transfer, find the right exit and stop sign, and continue the journey after a delay, a missed service or a missed stop. The design also had to separate two questions that are easy to confuse: can I catch the next service, and will I arrive at my destination on time.
 
 ## Target users and demo scenario
 
