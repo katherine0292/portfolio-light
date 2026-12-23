@@ -1070,7 +1070,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const NAV=$$('section.ch').map((s,i)=>({id:s.id,k:s.dataset.nav,n:String(i+1).padStart(2,'0')}));
 
 function applyText(){$$('[data-k]').forEach(el=>{el.innerHTML=t(el.dataset.k)})}
-function setLang(l){L=l;R.lang=l==='en'?'en':'zh-CN';R.classList.toggle('zh',l!=='en');$('#l-zh').setAttribute('aria-pressed',l!=='en');$('#l-en').setAttribute('aria-pressed',l==='en');ss('cu-lang2',l);applyText();renderAll()}
+function setLang(l){L=l;R.lang=l==='en'?'en':'zh-CN';R.classList.toggle('zh',l!=='en');$('#l-zh').setAttribute('aria-pressed',l!=='en');$('#l-en').setAttribute('aria-pressed',l==='en');ss('cu-lang2-d',l);applyText();renderAll()}
 $('#l-zh').onclick=()=>setLang('zh');$('#l-en').onclick=()=>setLang('en');
 
 /* lens via #pm / #ux only */
@@ -1205,7 +1205,7 @@ document.addEventListener('click',e=>{const f=e.target.closest('[data-zoom]');if
 $('#copy').onclick=async function(){try{await navigator.clipboard.writeText($('#mail').textContent);this.textContent=t('ft.copied')}catch(e){const r=document.createRange();r.selectNodeContents($('#mail'));const s=getSelection();s.removeAllRanges();s.addRange(r)}};
 
 function renderAll(){buildNav();buildScenes();renderPG();renderTables();renderIA();renderBA();renderPod();$('#ring-cap').textContent=t('ev.ut.ring');if(curIdx>=0){const i=curIdx;curIdx=-2;setNow(i)}}
-setLang(gs('cu-lang2')==='zh'?'zh':'en');lens();onScroll();
+setLang(gs('cu-lang2-d')==='en'?'en':'zh');lens();onScroll();
 window.CU={COPY,lang:()=>L,rerender:()=>setLang(L)};
 })();
 </script>
@@ -1455,7 +1455,7 @@ html.pdon:not(.editing),html.pdon:not(.editing) *{cursor:none!important}
 
 
 <script id="kl-bar-js">(function(){
-var HOME="https://katherine0292.github.io/portfolio-light/",KEY="kl-lang";
+var HOME="https://katherine0292.github.io/portfolio-light/",KEY="kl-lang-d";
 function gs(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function ss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 var bar=document.createElement("div");

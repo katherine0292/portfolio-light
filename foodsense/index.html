@@ -970,7 +970,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const NAV=$$('section.ch').map((s,i)=>({id:s.id,k:s.dataset.nav,n:String(i+1).padStart(2,'0')}));
 
 function applyText(){$$('[data-k]').forEach(el=>{el.innerHTML=t(el.dataset.k)})}
-function setLang(l){L=l;R.lang=l==='en'?'en':'zh-CN';R.classList.toggle('zh',l!=='en');$('#l-zh').setAttribute('aria-pressed',l!=='en');$('#l-en').setAttribute('aria-pressed',l==='en');ss('fs-lang',l);applyText();renderAll()}
+function setLang(l){L=l;R.lang=l==='en'?'en':'zh-CN';R.classList.toggle('zh',l!=='en');$('#l-zh').setAttribute('aria-pressed',l!=='en');$('#l-en').setAttribute('aria-pressed',l==='en');ss('fs-lang-d',l);applyText();renderAll()}
 $('#l-zh').onclick=()=>setLang('zh');$('#l-en').onclick=()=>setLang('en');
 
 /* rail, menu, chip */
@@ -1049,7 +1049,7 @@ function renderAll(){buildNav();buildScenes();if(curIdx>=0){const i=curIdx;curId
 function revealHash(){const el=document.getElementById(location.hash.slice(1));if(!el)return;let d=el.closest('details');while(d){d.open=true;d=d.parentElement.closest('details')}}
 $$('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)requestAnimationFrame(()=>{dispatchEvent(new Event('resize'));onScroll()})}));
 addEventListener('hashchange',revealHash);revealHash();
-setLang(gs('fs-lang')==='zh'?'zh':'en');onScroll();
+setLang(gs('fs-lang-d')==='en'?'en':'zh');onScroll();
 window.CU={COPY,lang:()=>L,rerender:()=>setLang(L)};
 })();
 </script>
@@ -1412,7 +1412,7 @@ else Promise.all([use('artifact'),use('user')]).then(async([a,u])=>{art=a;let ca
 .sbfig{max-width:960px}.sbfig .fig.wide img{aspect-ratio:auto}
 </style>
 <script id="kl-bar-js">(function(){
-var HOME="https://katherine0292.github.io/portfolio-light/",KEY="kl-lang";
+var HOME="https://katherine0292.github.io/portfolio-light/",KEY="kl-lang-d";
 function gs(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function ss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 var bar=document.createElement("div");

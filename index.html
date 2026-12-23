@@ -424,7 +424,7 @@ function renderAll() {
 }
 function setLang(l) {
   L = l; document.documentElement.lang = l === "en" ? "en" : "zh-CN"; document.documentElement.classList.toggle("zh", l !== "en");
-  $("#l-en").setAttribute("aria-pressed", l === "en"); $("#l-zh").setAttribute("aria-pressed", l !== "en"); ss("kl-lang", l); renderAll();
+  $("#l-en").setAttribute("aria-pressed", l === "en"); $("#l-zh").setAttribute("aria-pressed", l !== "en"); ss('kl-lang-d', l); renderAll();
 }
 $("#l-en").onclick = () => setLang("en"); $("#l-zh").onclick = () => setLang("zh");
 $("#copy").onclick = () => { const m = $("#mailText").textContent; (navigator.clipboard ? navigator.clipboard.writeText(m) : Promise.reject()).catch(() => {}).finally(() => { $("#copy").textContent = T("Copied|已复制"); setTimeout(() => $("#copy").textContent = T("Copy|复制"), 1500); }); };
@@ -880,7 +880,7 @@ addEventListener("pagehide", () => { try { sessionStorage.setItem("kl-y", String
 
 /* ---------- start ---------- */
 (function start() {
-  setLang(gs("kl-lang") === "zh" ? "zh" : "en");
+  setLang(gs('kl-lang-d')==='en'?'en':'zh');
   const files = ["gsap-3.12.5.min.js", "ScrollTrigger-3.12.5.min.js", "lenis-1.1.13.min.js"];
   const load = f => new Promise((res, rej) => { const s = document.createElement("script"); s.src = BASE + "vendor/" + f; s.onload = res; s.onerror = () => rej(f); document.head.appendChild(s); });
   (async () => { try { for (const f of files) await load(f); boot(); } catch (e) { console.warn("motion libs failed", e); $("#curtain").classList.add("out"); } })();

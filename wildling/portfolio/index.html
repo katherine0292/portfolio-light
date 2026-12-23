@@ -563,11 +563,11 @@ header.top,header#top{display:none!important}
     root.setAttribute('lang',l==='en'?'en':'zh-CN');
     $('#l-zh').setAttribute('aria-pressed',l==='zh');
     $('#l-en').setAttribute('aria-pressed',l==='en');
-    store('wl-lang',l);
+    store('wl-lang-d',l);
   }
   $('#l-zh').onclick=function(){setLang('zh')};
   $('#l-en').onclick=function(){setLang('en')};
-  setLang(store('wl-lang')==='en'?'en':'zh');
+  setLang(store('wl-lang-d')==='en'?'en':'zh');
 
   /* chapters */
   var secs=$$('section[data-nav]');
@@ -818,7 +818,7 @@ header.top,header#top{display:none!important}
 
 </script>
 <script id="kl-bar-js">(function(){
-var HOME="https://katherine0292.github.io/portfolio-light/",KEY="kl-lang";
+var HOME="https://katherine0292.github.io/portfolio-light/",KEY="kl-lang-d";
 function gs(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function ss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 var bar=document.createElement("div");

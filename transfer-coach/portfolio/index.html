@@ -668,11 +668,11 @@ header.top,header#top{display:none!important}
 
   function setLang(l){
     root.classList.toggle('en',l==='en');root.setAttribute('lang',l==='en'?'en':'zh-CN');
-    $('#l-zh').setAttribute('aria-pressed',l==='zh');$('#l-en').setAttribute('aria-pressed',l==='en');store('tc-lang',l);
+    $('#l-zh').setAttribute('aria-pressed',l==='zh');$('#l-en').setAttribute('aria-pressed',l==='en');store('tc-lang-d',l);
     syncCaptions();
   }
   $('#l-zh').onclick=function(){setLang('zh')};$('#l-en').onclick=function(){setLang('en')};
-  setLang(store('tc-lang')==='en'?'en':'zh');
+  setLang(store('tc-lang-d')==='en'?'en':'zh');
 
   function revealHash(){var el=document.getElementById(location.hash.slice(1));if(!el)return;var d=el.closest('details');while(d){d.open=true;d=d.parentElement.closest('details')}}
   $$('details').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)requestAnimationFrame(function(){dispatchEvent(new Event('resize'));syncCaptions()})})});
@@ -832,7 +832,7 @@ header.top,header#top{display:none!important}
 
 </script>
 <script id="kl-bar-js">(function(){
-var HOME="https://katherine0292.github.io/portfolio-light/",KEY="kl-lang";
+var HOME="https://katherine0292.github.io/portfolio-light/",KEY="kl-lang-d";
 function gs(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function ss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 var bar=document.createElement("div");

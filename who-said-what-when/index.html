@@ -707,8 +707,8 @@ Object.assign(COPY,{
  'hs.inEv':['正在证据内 · 第 {n} 段','Inside evidence {n}'],'hs.outEv':['证据之外','Outside evidence'],
  'hs.who.l':['此刻在说话','Speaking now']
 });
-var lang='en';
-// Only explicit language choices override English; ignore legacy automatic defaults.
+var lang='zh';
+// Only explicit language choices override Chinese; ignore legacy automatic defaults.
 try{var sv=localStorage.getItem('wswPreferredLanguage');if(sv==='en'||sv==='zh')lang=sv}catch(e){}
 function t(k){var c=COPY[k];return c?c[lang==='zh'?0:1]:k}
 var listeners=[];
@@ -958,7 +958,7 @@ $$('.langs button').forEach(function(b){b.addEventListener('click',function(){se
 setLang(lang);buildChips();buildHero();sizeEv();setPlay();onScroll();requestAnimationFrame(frame);
 })();
 </script><script id="kl-bar-js">(function(){
-var HOME="https://katherine0292.github.io/portfolio-light/",KEY="kl-lang";
+var HOME="https://katherine0292.github.io/portfolio-light/",KEY="kl-lang-d";
 function gs(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function ss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 var bar=document.createElement("div");

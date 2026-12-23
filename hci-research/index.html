@@ -1282,7 +1282,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const NAV=$$('section.ch').map((s,i)=>({id:s.id,k:s.dataset.nav,n:String(i+1).padStart(2,'0')}));
 
 function applyText(){$$('[data-k]').forEach(el=>{el.innerHTML=t(el.dataset.k)});$$('img[data-lb]').forEach(el=>{const c=el.closest('figure').querySelector('figcaption');el.setAttribute('aria-label',(L==='en'?'Open image: ':'打开图片：')+c.textContent)})}
-function setLang(l){L=l;R.lang=l==='en'?'en':'zh-CN';R.classList.toggle('zh',l!=='en');$('#l-zh').setAttribute('aria-pressed',l!=='en');$('#l-en').setAttribute('aria-pressed',l==='en');ss('rim-lang',l);applyText();renderAll()}
+function setLang(l){L=l;R.lang=l==='en'?'en':'zh-CN';R.classList.toggle('zh',l!=='en');$('#l-zh').setAttribute('aria-pressed',l!=='en');$('#l-en').setAttribute('aria-pressed',l==='en');ss('rim-lang-d',l);applyText();renderAll()}
 $('#l-zh').onclick=()=>setLang('zh');$('#l-en').onclick=()=>setLang('en');
 
 /* rail, menu, chip */
@@ -1384,7 +1384,7 @@ $$('#aw-seg button').forEach(b=>b.onclick=()=>{const m=b.dataset.m;$$('#aw-seg b
 $('#copy').onclick=async function(){try{await navigator.clipboard.writeText($('#mail').textContent);this.textContent=t('ft.copied')}catch(e){const r=document.createRange();r.selectNodeContents($('#mail'));const s=getSelection();s.removeAllRanges();s.addRange(r)}};
 
 function renderAll(){buildNav();renderThemes();renderClusters();renderHeat();renderInsight();if(curIdx>=0){const i=curIdx;curIdx=-2;setNow(i)}}
-setLang(gs('rim-lang')==='zh'?'zh':'en');onScroll();
+setLang(gs('rim-lang-d')==='en'?'en':'zh');onScroll();
 window.CU={COPY,lang:()=>L,rerender:()=>setLang(L)};
 })();
 </script>
@@ -1568,7 +1568,7 @@ else Promise.all([use('artifact'),use('user')]).then(async([a,u])=>{art=a;let ca
 </script>
 
 <script id="kl-bar-js">(function(){
-var HOME="https://katherine0292.github.io/portfolio-light/",KEY="kl-lang";
+var HOME="https://katherine0292.github.io/portfolio-light/",KEY="kl-lang-d";
 function gs(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function ss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 var bar=document.createElement("div");
