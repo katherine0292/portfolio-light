@@ -173,7 +173,7 @@ body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opa
 /* ---------- path ---------- */
 .path{padding:56px 0 64px}
 .path h2{font-size:32px;line-height:1.15;font-weight:700;letter-spacing:-.02em;margin-bottom:24px}
-.pgrid{display:grid;gap:32px;grid-template-columns:repeat(3,1fr)}
+.pgrid{display:grid;gap:32px;grid-template-columns:repeat(4,1fr)}
 .pgrid h4{margin-bottom:10px;color:var(--ink2)}
 .pgrid li{padding:11px 0;border-top:1px solid var(--line);font-size:14.5px;display:grid;gap:1px}
 .pgrid li small{color:var(--ink2);font-size:13px}
@@ -249,13 +249,22 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
  radial-gradient(40% 40% at 96% 4%,rgba(194,243,240,.65),transparent 70%),
  radial-gradient(35% 35% at 2% 98%,rgba(255,227,238,.6),transparent 70%)}
 /* background section */
-.path .sec{margin:0 0 14px;color:var(--ink2);display:block}
-.xp{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:48px}
-.xp>div{background:rgba(255,255,255,.82);border:1px solid #DFE5FA;border-radius:16px;padding:18px 20px;display:grid;gap:4px;align-content:start}
-.xp small{font-size:12.5px;color:var(--ink3)}.xp b{font-size:18px;line-height:1.3}.xp span{font-size:13.5px;color:var(--ink2)}
-.pgrid{gap:40px}
-@media(max-width:900px){.xp{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.xp{grid-template-columns:1fr;margin-bottom:32px}}
+/* Apple and Stamp Gallery at the same level */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.duo .domain>.wrap{padding:0;margin:0;width:auto;max-width:none}
+.duo .cards{grid-template-columns:1fr}
+.duo .dhead h2{font-size:28px}
+@media(max-width:900px){.duo{grid-template-columns:1fr;gap:0}}
+/* light contact band on the same background */
+.contact{background:transparent;color:var(--ink);border-top:1px solid var(--line)}
+.contact .mail,.contact .mail a,.contact .fine,.contact .fine a{color:var(--ink2)}.contact .mail button{color:var(--ink);border-color:var(--line)}
+.contact .btn{background:var(--ink);color:#F6F8FF}
+.contact .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.contact .btn.ghost:hover{background:var(--ink);color:#F6F8FF}
+/* drifting aura */
+#aura{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;z-index:-1;pointer-events:none;will-change:transform,filter;
+ background:radial-gradient(circle,rgba(104,128,255,.55) 0%,rgba(160,130,255,.38) 30%,rgba(196,190,255,.2) 50%,transparent 70%)}
+@media(max-width:760px){#aura{width:340px;height:340px;margin:-170px 0 0 -170px}}
 </style>
 </head>
 <body>
@@ -309,7 +318,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 </main>
 
 <!-- CONTACT: a compact dark band -->
-<footer class="contact" id="contact" data-bg="#17130F">
+<footer class="contact" id="contact" data-bg="#F6F8FF">
   <div class="wrap">
     <div class="contact-in">
       <div>
@@ -393,23 +402,16 @@ function build() {
   $("#tiles").innerHTML = DOM.map(d => `<a class="tile rv" href="#${d.id}" data-go="${d.id}" style="--c:${d.tint}">
     <span class="no">${d.no}</span><span class="cnt">0${d.ids.length}</span><h3>${d[L]}</h3><p class="sub">${subOf(d)}</p>
     <div class="ths">${d.ids.map(id => `<img src="${IMG}${byId(id).img}" alt="" loading="lazy">`).join("")}</div></a>`).join("");
-  $("#domains").innerHTML = DOM.map(d => `<section class="domain" id="${d.id}" data-bg="${d.tint}"><div class="wrap">
+  const secs = DOM.map(d => `<section class="domain" id="${d.id}" data-bg="#F6F8FF"><div class="wrap">
     <header class="dhead"><p class="mono rv"><b>${d.no}</b><span>0${d.ids.length} ${T("projects|个项目")}</span></p><h2><span class="mk"><i>${d[L]}</i></span></h2><p class="sub rv">${subOf(d)}</p></header>
-    <div class="cards">${d.ids.map(id => cardHTML(byId(id))).join("")}</div></div></section>`).join("");
+    <div class="cards">${d.ids.map(id => cardHTML(byId(id))).join("")}</div></div></section>`);
+  $("#domains").innerHTML = `<div class="wrap duo">${secs.slice(0, 2).join("")}</div>` + secs.slice(2).join("");
   const col = (h, items) => `<div class="rv"><h4 class="mono">${h}</h4><ul>${items.map(x => `<li><span>${x[0]}</span><small>${x[1]}</small></li>`).join("")}</ul></div>`;
-  const xp = [["2026.06 – 11", "Apple · Sydney|Apple · 悉尼", "AI product intern (on-device AI & conversation)|AI 产品实习生（端侧 AI 与对话方向）"],
-    ["2026.03 – 05", "TripView · Sydney|TripView · 悉尼", "Product experience intern|产品体验实习生"],
-    ["2026.02 – 03", "PantryPal · Sydney|PantryPal · 悉尼", "Product design intern|产品设计实习生"],
-    ["2025.06 – 12", "Cider · Guangzhou|Cider · 广州", "Product international operations intern|产品国际运营实习生"],
-    ["2023.08 – 11", "Shopee · Shanghai|Shopee · 上海", "Market research intern|市场研究实习生"],
-    ["2023.06 – 08", "Publicis Luxe · Shanghai|阳狮 Publicis Luxe · 上海", "Planning intern|策划实习生"]];
-  let bx = $("#xpBox");
-  if (!bx) { bx = document.createElement("div"); bx.id = "xpBox"; $("#pgrid").before(bx); }
-  bx.innerHTML = `<h4 class="mono sec">${T("Internships|实习经历")}</h4><div class="xp">${xp.map(x => `<div><small>${x[0]}</small><b>${T(x[1])}</b><span>${T(x[2])}</span></div>`).join("")}</div>`;
   $("#pgrid").innerHTML =
-    col(T("Commissioned work|接单项目"), [["Stamp Gallery", T("2026.05 · AI interaction & development · Wildling|2026.05 · AI 交互与开发 · Wildling")]]) +
-    col(T("Research & collaboration|研究与校企合作"), [[T("HCI qualitative research · UTS|HCI 定性研究 · UTS"), T("Researcher · 2026|研究者 · 2026")], [T("AI evaluation & data annotation|AI 评测与数据标注"), T("Corresponding author · paper expected Feb 2027|论文通讯作者 · 拟 2027.02 发表")], ["UTS × Spotify · MusicTag", T("Multimodal voice product design · 2026.02 – 05|多模态语音产品设计 · 2026.02 – 05")]]) +
-    col(T("Education|教育"), [[T("University of Technology Sydney|悉尼科技大学"), T("Master of Interaction Design (HCI) · 2026 – 2027 (expected)|交互设计硕士（HCI）· 2026 – 2027（预计）")], [T("Macao University of Tourism|澳门旅游大学"), T("Bachelor of Convention and Event Management · 2021 – 2025|会展管理本科 · 2021 – 2025")]]);
+    col(T("Education|教育"), [[T("University of Technology Sydney|悉尼科技大学"), T("Master of Interaction Design (HCI) · 2026 – 2027 (expected)|交互设计硕士（HCI）· 2026 – 2027（预计）")], [T("Macao University of Tourism|澳门旅游大学"), T("Bachelor of Convention and Event Management · 2021 – 2025|会展管理本科 · 2021 – 2025")]]) +
+    col(T("Internships|实习"), [["Apple · Sydney", T("AI product · 2026.06 – 11|AI 产品 · 2026.06 – 11")], ["TripView", T("Product experience · 2026.03 – 05|产品体验 · 2026.03 – 05")], ["PantryPal", T("Product design · 2026.02 – 03|产品设计 · 2026.02 – 03")], ["Cider · Guangzhou", T("Product international operations|产品国际运营")], ["Shopee · Shanghai", T("Market research|市场研究")], ["Publicis Luxe · Shanghai", T("Planning|策划")]]) +
+    col(T("Commissioned work|接单项目"), [["Stamp Gallery", T("AI interaction & development · Wildling|AI 交互与开发 · Wildling")]]) +
+    col(T("Research & collaboration|研究与校企合作"), [[T("HCI qualitative research · UTS|HCI 定性研究 · UTS"), T("Researcher|研究者")], [T("AI evaluation & data annotation|AI 评测与数据标注"), T("Corresponding author · expected Feb 2027|论文通讯作者 · 拟 2027.02 发表")], ["UTS × Spotify · MusicTag", T("Multimodal voice product design|多模态语音产品设计")]]);
 }
 function renderAll() {
   applyText(); build();
@@ -881,6 +883,26 @@ addEventListener("pagehide", () => { try { sessionStorage.setItem("kl-y", String
   const files = ["gsap-3.12.5.min.js", "ScrollTrigger-3.12.5.min.js", "lenis-1.1.13.min.js"];
   const load = f => new Promise((res, rej) => { const s = document.createElement("script"); s.src = BASE + "vendor/" + f; s.onload = res; s.onerror = () => rej(f); document.head.appendChild(s); });
   (async () => { try { for (const f of files) await load(f); boot(); } catch (e) { console.warn("motion libs failed", e); $("#curtain").classList.add("out"); } })();
+})();
+</script>
+<script>
+/* aura: drifts on its own; a click pulls it to the pointer, changes its size and brings it into focus */
+(() => {
+  const el = document.createElement("div"); el.id = "aura"; el.setAttribute("aria-hidden", "true"); document.body.prepend(el);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches, sizes = [1, 1.5, .6];
+  let x = innerWidth * .72, y = innerHeight * .35, k = 1, blur = 26, n = 0, hold = 0, cx = 0, cy = 0, focus = 0;
+  addEventListener("pointerdown", e => { n = (n + 1) % sizes.length; cx = e.clientX; cy = e.clientY; hold = performance.now() + 2600; focus = performance.now() + 900; if (still) paint(cx, cy, sizes[n], 26); }, {passive: true});
+  function paint(px, py, s, b) { el.style.transform = `translate(${px}px,${py}px) scale(${s})`; el.style.filter = `blur(${b}px)`; }
+  function tick(t) {
+    const tx = t < hold ? cx : innerWidth * (.5 + .36 * Math.sin(t / 5200) + .08 * Math.sin(t / 1900));
+    const ty = t < hold ? cy : innerHeight * (.5 + .32 * Math.cos(t / 4100) + .07 * Math.sin(t / 2300));
+    const ease = t < hold ? .07 : .018;
+    x += (tx - x) * ease; y += (ty - y) * ease;
+    k += (sizes[n] * (t < focus ? .7 : 1 + .05 * Math.sin(t / 1100)) - k) * .07;
+    blur += ((t < focus ? 4 : 26) - blur) * .08;
+    paint(x, y, k, blur.toFixed(1)); requestAnimationFrame(tick);
+  }
+  if (still) paint(x, y, 1, blur); else requestAnimationFrame(tick);
 })();
 </script>
 </body></html>
